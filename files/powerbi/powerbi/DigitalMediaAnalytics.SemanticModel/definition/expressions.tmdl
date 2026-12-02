@@ -1,0 +1,5 @@
+expression ServerName = "localhost:5432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6f1d4c52-0b1a-4d7e-9a11-5c0e9b7a1001
+
+expression DatabaseName = "digital_media_analytics" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6f1d4c52-0b1a-4d7e-9a11-5c0e9b7a1002

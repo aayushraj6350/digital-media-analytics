@@ -1,0 +1,40 @@
+table articles
+
+	column id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: id
+
+	column title
+		dataType: string
+		summarizeBy: none
+		sourceColumn: title
+
+	column publish_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: publish_date
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column 'Article Label' =
+			articles[title] & " (#" & articles[id] & ")"
+		dataType: string
+		summarizeBy: none
+
+	partition articles = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database(ServerName, DatabaseName),
+					Tbl = Source{[Schema="public", Item="articles"]}[Data],
+					Typed = Table.TransformColumnTypes(Tbl, {{"id", Int64.Type}, {"title", type text}, {"publish_date", type date}, {"category", type text}}),
+					Result = Typed
+				in
+					Result

@@ -1,0 +1,284 @@
+table _Measures
+
+	/// Every page view row, valid and flagged.
+	measure 'Total Page Views' =
+			COUNTROWS(page_views)
+		formatString: #,0
+		displayFolder: 1. Core
+
+	/// Distinct identified readers (blank reader IDs excluded).
+	measure 'Unique Readers' =
+			DISTINCTCOUNTNOBLANK(page_views[reader_id])
+		formatString: #,0
+		displayFolder: 1. Core
+
+	/// Articles in current filter context (not date-filtered).
+	measure 'Total Articles' =
+			COUNTROWS(articles)
+		formatString: #,0
+		displayFolder: 1. Core
+
+	/// Articles with at least one view in context.
+	measure 'Articles Viewed' =
+			DISTINCTCOUNT(page_views[article_id])
+		formatString: #,0
+		displayFolder: 1. Core
+
+	/// Mean view_time in seconds.
+	measure 'Average Reading Time (sec)' =
+			AVERAGE(page_views[view_time])
+		formatString: 0.0
+		displayFolder: 1. Core
+
+	/// Total views divided by articles viewed.
+	measure 'Avg Views per Article' =
+			DIVIDE([Total Page Views], [Articles Viewed])
+		formatString: 0.0
+		displayFolder: 1. Core
+
+	/// Views, used on category axes (alias of Total Page Views for clear axis labels).
+	measure 'Views by Category' =
+			[Total Page Views]
+		formatString: #,0
+		displayFolder: 2. Content
+
+	/// Category share of views within current selection.
+	measure 'Category Share of Views %' =
+			DIVIDE([Total Page Views], CALCULATE([Total Page Views], ALLSELECTED(articles[category])))
+		formatString: 0.0%
+		displayFolder: 2. Content
+
+	/// Category with the most views in context.
+	measure 'Top Category' =
+			MAXX(TOPN(1, VALUES(articles[category]), [Total Page Views], DESC), articles[category])
+		displayFolder: 2. Content
+
+	/// Rank by views (ties broken by article id). Drives Top-N visual filters.
+	measure 'Article Rank' =
+			IF(ISBLANK([Total Page Views]), BLANK(),
+				RANKX(ALLSELECTED(articles[Article Label]),
+					CALCULATE([Total Page Views]) - CALCULATE(MAX(articles[id])) / 100000,
+					, DESC, SKIP))
+		formatString: 0
+		displayFolder: 2. Content
+
+	/// Anonymous-flagged readers plus all blank-reader-ID views.
+	measure 'Anonymous Views' =
+			CALCULATE([Total Page Views], page_views[ReaderType] = "Anonymous")
+		formatString: #,0
+		displayFolder: 3. Audience
+
+	/// Views by registered (non-anonymous) readers.
+	measure 'Registered Reader Views' =
+			CALCULATE([Total Page Views], page_views[ReaderType] = "Registered")
+		formatString: #,0
+		displayFolder: 3. Audience
+
+	/// Views whose reader_id is blank (retained, not deleted).
+	measure 'Unknown Views (No Reader ID)' =
+			CALCULATE([Total Page Views], page_views[ReaderSource] = "Unknown (no reader ID)")
+		formatString: #,0
+		displayFolder: 3. Audience
+
+	/// Anonymous views as % of all views.
+	measure 'Anonymous Share %' =
+			DIVIDE([Anonymous Views], [Total Page Views])
+		formatString: 0.0%
+		displayFolder: 3. Audience
+
+	/// Views, used on country axes (alias of Total Page Views).
+	measure 'Views by Country' =
+			[Total Page Views]
+		formatString: #,0
+		displayFolder: 3. Audience
+
+	/// Country share of views within current selection.
+	measure 'Views by Country %' =
+			DIVIDE([Total Page Views], CALCULATE([Total Page Views], ALLSELECTED(readers[country])))
+		formatString: 0.0%
+		displayFolder: 3. Audience
+
+	/// Rank of country by views; blank country excluded. Drives Top-10 filter.
+	measure 'Country Rank' =
+			IF(ISBLANK(MAX(readers[country])), BLANK(),
+				RANKX(FILTER(ALLSELECTED(readers[country]), NOT ISBLANK(readers[country])), [Total Page Views], , DESC, SKIP))
+		formatString: 0
+		displayFolder: 3. Audience
+
+	/// Most-viewing country (identified readers).
+	measure 'Top Country' =
+			MAXX(TOPN(1, FILTER(VALUES(readers[country]), NOT ISBLANK(readers[country])), [Total Page Views], DESC), readers[country])
+		displayFolder: 3. Audience
+
+	/// Average views per identified reader.
+	measure 'Reader Engagement' =
+			DIVIDE(CALCULATE([Total Page Views], page_views[ReaderSource] <> "Unknown (no reader ID)"), [Unique Readers])
+		formatString: 0.00
+		displayFolder: 3. Audience
+
+	/// Total reading minutes per identified reader.
+	measure 'Avg Time per Reader (min)' =
+			DIVIDE(CALCULATE(SUM(page_views[view_time]), page_views[ReaderSource] <> "Unknown (no reader ID)"), [Unique Readers] * 60)
+		formatString: 0.0
+		displayFolder: 3. Audience
+
+	/// Views, used on month axes (alias of Total Page Views).
+	measure 'Monthly Views' =
+			[Total Page Views]
+		formatString: #,0
+		displayFolder: 4. Traffic & Time
+
+	/// Average views across months that have data.
+	measure 'Avg Monthly Views' =
+			AVERAGEX(VALUES('Date'[Year Month Sort]), [Total Page Views])
+		formatString: #,0
+		displayFolder: 4. Traffic & Time
+
+	/// Month-over-month change in views.
+	measure 'MoM Growth %' =
+			VAR cur = [Total Page Views]
+			VAR prev = CALCULATE([Total Page Views], DATEADD('Date'[Date], -1, MONTH))
+			RETURN IF(ISBLANK(prev), BLANK(), DIVIDE(cur - prev, prev))
+		formatString: 0.0%
+		displayFolder: 4. Traffic & Time
+
+	/// Views from direct traffic.
+	measure 'Direct Views' =
+			CALCULATE([Total Page Views], page_views[referrer] = "direct")
+		formatString: #,0
+		displayFolder: 4. Traffic & Time
+
+	/// Views from search.
+	measure 'Search Views' =
+			CALCULATE([Total Page Views], page_views[referrer] = "search")
+		formatString: #,0
+		displayFolder: 4. Traffic & Time
+
+	/// Views from social media.
+	measure 'Social Views' =
+			CALCULATE([Total Page Views], page_views[referrer] = "social_media")
+		formatString: #,0
+		displayFolder: 4. Traffic & Time
+
+	/// Views from email.
+	measure 'Email Views' =
+			CALCULATE([Total Page Views], page_views[referrer] = "email")
+		formatString: #,0
+		displayFolder: 4. Traffic & Time
+
+	/// Views from referral sites.
+	measure 'Referral Views' =
+			CALCULATE([Total Page Views], page_views[referrer] = "referral")
+		formatString: #,0
+		displayFolder: 4. Traffic & Time
+
+	/// Direct share of views.
+	measure 'Direct Share %' =
+			DIVIDE([Direct Views], [Total Page Views])
+		formatString: 0.0%
+		displayFolder: 4. Traffic & Time
+
+	/// Search share of views.
+	measure 'Search Share %' =
+			DIVIDE([Search Views], [Total Page Views])
+		formatString: 0.0%
+		displayFolder: 4. Traffic & Time
+
+	/// Social share of views.
+	measure 'Social Share %' =
+			DIVIDE([Social Views], [Total Page Views])
+		formatString: 0.0%
+		displayFolder: 4. Traffic & Time
+
+	/// Email share of views.
+	measure 'Email Share %' =
+			DIVIDE([Email Views], [Total Page Views])
+		formatString: 0.0%
+		displayFolder: 4. Traffic & Time
+
+	/// Referral share of views.
+	measure 'Referral Share %' =
+			DIVIDE([Referral Views], [Total Page Views])
+		formatString: 0.0%
+		displayFolder: 4. Traffic & Time
+
+	/// Traffic source with the most views.
+	measure 'Top Referrer' =
+			MAXX(TOPN(1, VALUES(page_views[referrer]), [Total Page Views], DESC), page_views[referrer])
+		displayFolder: 4. Traffic & Time
+
+	/// All subscriptions in context.
+	measure 'Subscription Count' =
+			COUNTROWS(subscriptions)
+		formatString: #,0
+		displayFolder: 5. Subscriptions
+
+	/// Subscriptions with is_active = TRUE.
+	measure 'Active Subscriptions' =
+			CALCULATE([Subscription Count], subscriptions[is_active] = TRUE())
+		formatString: #,0
+		displayFolder: 5. Subscriptions
+
+	/// Subscriptions with is_active = FALSE.
+	measure 'Inactive Subscriptions' =
+			CALCULATE([Subscription Count], subscriptions[is_active] = FALSE())
+		formatString: #,0
+		displayFolder: 5. Subscriptions
+
+	/// Active share of all subscriptions.
+	measure 'Active Rate %' =
+			DIVIDE([Active Subscriptions], [Subscription Count])
+		formatString: 0.0%
+		displayFolder: 5. Subscriptions
+
+	/// Subscriptions divided by readers in context.
+	measure 'Subscription Rate' =
+			DIVIDE([Subscription Count], COUNTROWS(readers))
+		formatString: 0.0%
+		displayFolder: 5. Subscriptions
+
+	/// Annual plans as % of subscriptions.
+	measure 'Annual Plan Share %' =
+			DIVIDE(CALCULATE([Subscription Count], subscriptions[subscription_type] = "annual"), [Subscription Count])
+		formatString: 0.0%
+		displayFolder: 5. Subscriptions
+
+	/// Subscriptions by sign-up month (uses inactive Date relationship).
+	measure 'Subscriptions by Month' =
+			CALCULATE([Subscription Count], USERELATIONSHIP('Date'[Date], subscriptions[SubscriptionDate]))
+		formatString: #,0
+		displayFolder: 5. Subscriptions
+
+	/// Views on or after article publication date.
+	measure 'Valid Views' =
+			CALCULATE([Total Page Views], page_views[QualityFlag] = "Valid")
+		formatString: #,0
+		displayFolder: 6. Data Quality
+
+	/// Views dated before the article's publish_date.
+	measure 'Flagged Views (Pre-Publication)' =
+			CALCULATE([Total Page Views], page_views[QualityFlag] = "Pre-Publication")
+		formatString: #,0
+		displayFolder: 6. Data Quality
+
+	/// Flagged views as % of all views.
+	measure 'Flagged View %' =
+			DIVIDE([Flagged Views (Pre-Publication)], [Total Page Views])
+		formatString: 0.0%
+		displayFolder: 6. Data Quality
+
+	/// Valid views as % of all views.
+	measure 'Valid View %' =
+			DIVIDE([Valid Views], [Total Page Views])
+		formatString: 0.0%
+		displayFolder: 6. Data Quality
+
+	column Value
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = {1}

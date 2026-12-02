@@ -1,0 +1,15 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+ref table articles
+ref table readers
+ref table page_views
+ref table subscriptions
+ref table Date
+ref table _Measures
+
+ref expression ServerName
+ref expression DatabaseName

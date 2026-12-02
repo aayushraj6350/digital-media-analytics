@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "85f8d230f17fe725f3c5",
+  "position": {
+    "x": 852,
+    "y": 124,
+    "z": 11000,
+    "height": 80,
+    "width": 196,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Anonymous Views"
+                }
+              },
+              "queryRef": "_Measures.Anonymous Views",
+              "nativeQueryRef": "Anonymous Views"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

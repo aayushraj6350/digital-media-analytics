@@ -1,0 +1,34 @@
+table readers
+
+	column id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: id
+
+	column is_anonymous
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_anonymous
+
+	column age_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_group
+
+	column country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country
+
+	partition readers = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database(ServerName, DatabaseName),
+					Tbl = Source{[Schema="public", Item="readers"]}[Data],
+					Typed = Table.TransformColumnTypes(Tbl, {{"id", Int64.Type}, {"is_anonymous", type logical}, {"age_group", type text}, {"country", type text}}),
+					Result = Typed
+				in
+					Result

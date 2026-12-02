@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "f44e9f8ebc9f57af0bf0",
+  "position": {
+    "x": 852,
+    "y": 124,
+    "z": 11000,
+    "height": 80,
+    "width": 196,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Reader Engagement"
+                }
+              },
+              "queryRef": "_Measures.Reader Engagement",
+              "nativeQueryRef": "Reader Engagement"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

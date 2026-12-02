@@ -1,0 +1,67 @@
+table subscriptions
+
+	column id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: id
+
+	column reader_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: reader_id
+
+	column subscription_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy hh:nn:ss
+		isHidden
+		summarizeBy: none
+		sourceColumn: subscription_date
+
+	column subscription_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: subscription_type
+
+	column is_active
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_active
+
+	column renewal_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy hh:nn:ss
+		isHidden
+		summarizeBy: none
+		sourceColumn: renewal_date
+
+	column payment_method
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_method
+
+	column SubscriptionDate
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: SubscriptionDate
+
+	column Status =
+			IF(subscriptions[is_active], "Active", "Inactive")
+		dataType: string
+		summarizeBy: none
+
+	partition subscriptions = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database(ServerName, DatabaseName),
+					Tbl = Source{[Schema="public", Item="subscriptions"]}[Data],
+					Typed = Table.TransformColumnTypes(Tbl, {{"id", Int64.Type}, {"reader_id", Int64.Type}, {"subscription_date", type datetime}, {"subscription_type", type text}, {"is_active", type logical}, {"renewal_date", type datetime}, {"payment_method", type text}}),
+					WithDate = Table.AddColumn(Typed, "SubscriptionDate", each Date.From([subscription_date]), type date),
+					Result = WithDate
+				in
+					Result

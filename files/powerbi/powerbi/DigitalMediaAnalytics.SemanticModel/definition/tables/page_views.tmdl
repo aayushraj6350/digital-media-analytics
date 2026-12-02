@@ -1,0 +1,73 @@
+table page_views
+
+	column id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: id
+
+	column article_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: article_id
+
+	column reader_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: reader_id
+
+	column view_time
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: view_time
+
+	column referrer
+		dataType: string
+		summarizeBy: none
+		sourceColumn: referrer
+
+	column view_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy hh:nn:ss
+		isHidden
+		summarizeBy: none
+		sourceColumn: view_date
+
+	column ViewDate
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: ViewDate
+
+	column QualityFlag =
+			IF(page_views[ViewDate] < RELATED(articles[publish_date]), "Pre-Publication", "Valid")
+		dataType: string
+		summarizeBy: none
+
+	column ReaderType =
+			IF(ISBLANK(page_views[reader_id]), "Anonymous", IF(RELATED(readers[is_anonymous]), "Anonymous", "Registered"))
+		dataType: string
+		summarizeBy: none
+
+	column ReaderSource =
+			IF(ISBLANK(page_views[reader_id]), "Unknown (no reader ID)", IF(RELATED(readers[is_anonymous]), "Anonymous (flagged)", "Registered"))
+		dataType: string
+		summarizeBy: none
+
+	partition page_views = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database(ServerName, DatabaseName),
+					Tbl = Source{[Schema="public", Item="page_views"]}[Data],
+					Typed = Table.TransformColumnTypes(Tbl, {{"id", Int64.Type}, {"article_id", Int64.Type}, {"reader_id", Int64.Type}, {"view_time", type number}, {"referrer", type text}, {"view_date", type datetime}}),
+					WithDate = Table.AddColumn(Typed, "ViewDate", each Date.From([view_date]), type date),
+					Result = WithDate
+				in
+					Result

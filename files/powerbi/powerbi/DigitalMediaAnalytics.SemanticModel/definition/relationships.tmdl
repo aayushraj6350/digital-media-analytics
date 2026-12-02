@@ -1,0 +1,20 @@
+relationship page_views_to_articles
+	fromColumn: page_views.article_id
+	toColumn: articles.id
+
+relationship page_views_to_readers
+	fromColumn: page_views.reader_id
+	toColumn: readers.id
+
+relationship subscriptions_to_readers
+	fromColumn: subscriptions.reader_id
+	toColumn: readers.id
+
+relationship page_views_to_date
+	fromColumn: page_views.ViewDate
+	toColumn: Date.Date
+
+relationship subscriptions_to_date
+	isActive: false
+	fromColumn: subscriptions.SubscriptionDate
+	toColumn: Date.Date

@@ -1,0 +1,301 @@
+id,is_anonymous,age_group,country
+1,true,under_18,United Kingdom
+2,false,18_24,New Zealand
+3,true,25_34,Portugal
+4,false,under_18,Finland
+5,false,45_plus,Poland
+6,false,18_24,United States
+7,true,18_24,Australia
+8,false,under_18,Austria
+9,false,25_34,Turkey
+10,false,25_34,Japan
+11,false,25_34,New Zealand
+12,false,35_44,India
+13,false,25_34,Czech Republic
+14,true,18_24,Spain
+15,true,18_24,United States
+16,true,45_plus,Brazil
+17,false,under_18,United Kingdom
+18,true,25_34,Peru
+19,false,35_44,Indonesia
+20,true,25_34,United States
+21,true,45_plus,Czech Republic
+22,true,18_24,Canada
+23,false,45_plus,United States
+24,false,under_18,Singapore
+25,true,18_24,Argentina
+26,true,under_18,Romania
+27,true,18_24,Germany
+28,true,18_24,United Kingdom
+29,false,under_18,United States
+30,false,25_34,Turkey
+31,true,18_24,Italy
+32,false,25_34,Czech Republic
+33,false,35_44,Czech Republic
+34,true,18_24,Greece
+35,false,under_18,United States
+36,false,18_24,United States
+37,false,25_34,Italy
+38,true,18_24,Chile
+39,false,25_34,Romania
+40,false,45_plus,Germany
+41,false,45_plus,United Kingdom
+42,false,18_24,India
+43,false,45_plus,Turkey
+44,false,45_plus,United Kingdom
+45,true,18_24,Ireland
+46,true,18_24,Turkey
+47,false,25_34,Turkey
+48,false,45_plus,India
+49,false,under_18,United Kingdom
+50,false,25_34,Japan
+51,false,25_34,Japan
+52,true,18_24,Germany
+53,true,45_plus,Chile
+54,true,18_24,Kenya
+55,false,under_18,Kenya
+56,false,under_18,Canada
+57,false,25_34,Romania
+58,true,25_34,Poland
+59,true,25_34,Singapore
+60,false,18_24,South Korea
+61,true,18_24,Taiwan
+62,true,18_24,Finland
+63,true,45_plus,Finland
+64,true,25_34,Spain
+65,true,25_34,Thailand
+66,true,18_24,Turkey
+67,true,35_44,France
+68,true,35_44,Netherlands
+69,true,25_34,Ireland
+70,true,under_18,Poland
+71,false,35_44,New Zealand
+72,true,18_24,Colombia
+73,true,35_44,United States
+74,true,under_18,United Kingdom
+75,true,18_24,United Kingdom
+76,true,25_34,Denmark
+77,true,18_24,Nigeria
+78,false,35_44,Switzerland
+79,true,35_44,Turkey
+80,false,35_44,Indonesia
+81,false,18_24,Canada
+82,false,18_24,Turkey
+83,true,45_plus,Czech Republic
+84,true,25_34,South Korea
+85,false,25_34,Spain
+86,true,under_18,India
+87,false,25_34,Ireland
+88,false,18_24,Switzerland
+89,true,18_24,Canada
+90,false,under_18,United States
+91,false,35_44,Canada
+92,false,under_18,Germany
+93,true,45_plus,South Africa
+94,true,under_18,Brazil
+95,true,25_34,United Kingdom
+96,false,45_plus,New Zealand
+97,true,under_18,Austria
+98,true,35_44,Turkey
+99,false,25_34,Netherlands
+100,false,35_44,Colombia
+101,true,18_24,Turkey
+102,true,25_34,France
+103,true,35_44,Mexico
+104,false,18_24,United Kingdom
+105,true,under_18,Australia
+106,false,25_34,Argentina
+107,false,35_44,Switzerland
+108,false,18_24,Indonesia
+109,false,18_24,Kenya
+110,false,45_plus,United States
+111,true,35_44,India
+112,false,35_44,France
+113,true,18_24,Spain
+114,false,35_44,Canada
+115,false,18_24,Hungary
+116,true,45_plus,Colombia
+117,false,18_24,Sweden
+118,true,under_18,Nigeria
+119,true,35_44,United States
+120,true,25_34,New Zealand
+121,false,18_24,Netherlands
+122,true,18_24,Japan
+123,true,18_24,United States
+124,true,35_44,Switzerland
+125,true,18_24,Australia
+126,true,18_24,Canada
+127,true,18_24,Austria
+128,false,under_18,Czech Republic
+129,false,35_44,Poland
+130,false,18_24,Sweden
+131,true,25_34,Canada
+132,false,25_34,Canada
+133,true,25_34,Denmark
+134,true,45_plus,Peru
+135,false,18_24,Philippines
+136,true,25_34,India
+137,true,18_24,United States
+138,false,under_18,Indonesia
+139,true,35_44,Australia
+140,false,under_18,Egypt
+141,true,45_plus,Canada
+142,false,18_24,Brazil
+143,true,45_plus,United Kingdom
+144,true,25_34,Norway
+145,false,18_24,Taiwan
+146,true,under_18,Colombia
+147,false,under_18,Japan
+148,false,35_44,Hungary
+149,false,25_34,Ireland
+150,false,25_34,Indonesia
+151,false,under_18,India
+152,false,35_44,Belgium
+153,false,18_24,Singapore
+154,true,45_plus,Portugal
+155,true,25_34,Germany
+156,true,45_plus,Portugal
+157,false,18_24,Australia
+158,true,25_34,Turkey
+159,true,25_34,Portugal
+160,false,under_18,Turkey
+161,false,under_18,Australia
+162,false,35_44,Turkey
+163,true,18_24,Germany
+164,false,under_18,Denmark
+165,false,25_34,Taiwan
+166,true,18_24,Germany
+167,false,35_44,South Africa
+168,true,18_24,Canada
+169,true,35_44,Mexico
+170,true,35_44,Argentina
+171,true,under_18,Argentina
+172,false,18_24,United States
+173,false,18_24,United States
+174,false,25_34,India
+175,false,18_24,United States
+176,true,under_18,New Zealand
+177,true,18_24,Colombia
+178,false,45_plus,United States
+179,false,35_44,India
+180,false,under_18,India
+181,true,18_24,Brazil
+182,true,25_34,Portugal
+183,true,25_34,Turkey
+184,false,18_24,Finland
+185,true,35_44,Canada
+186,true,18_24,Brazil
+187,true,25_34,Spain
+188,false,35_44,Australia
+189,false,25_34,Spain
+190,false,under_18,Italy
+191,false,18_24,Colombia
+192,false,under_18,Nigeria
+193,true,18_24,Spain
+194,false,18_24,France
+195,true,45_plus,United States
+196,false,under_18,Canada
+197,false,18_24,Sweden
+198,true,18_24,Norway
+199,false,35_44,United Kingdom
+200,true,under_18,Colombia
+201,false,45_plus,United States
+202,false,under_18,Singapore
+203,false,18_24,Philippines
+204,false,under_18,United States
+205,true,18_24,Egypt
+206,true,18_24,Turkey
+207,false,18_24,Romania
+208,false,45_plus,France
+209,true,under_18,United States
+210,false,18_24,Czech Republic
+211,true,under_18,Turkey
+212,true,18_24,Spain
+213,true,25_34,Austria
+214,false,under_18,United States
+215,false,25_34,Italy
+216,false,18_24,United Kingdom
+217,true,35_44,Mexico
+218,true,18_24,Portugal
+219,true,18_24,United Kingdom
+220,false,35_44,Egypt
+221,true,under_18,Finland
+222,true,under_18,Norway
+223,true,35_44,Denmark
+224,true,25_34,United States
+225,false,45_plus,Denmark
+226,false,18_24,Spain
+227,false,25_34,Portugal
+228,true,under_18,Denmark
+229,false,25_34,Australia
+230,false,18_24,Brazil
+231,false,25_34,Japan
+232,true,under_18,Peru
+233,true,18_24,United Kingdom
+234,true,45_plus,Portugal
+235,false,under_18,Japan
+236,false,18_24,United States
+237,true,35_44,India
+238,true,35_44,United States
+239,false,under_18,Australia
+240,false,under_18,Kenya
+241,false,18_24,Norway
+242,false,35_44,Chile
+243,true,18_24,Peru
+244,true,25_34,Japan
+245,false,25_34,India
+246,true,18_24,Germany
+247,false,18_24,Canada
+248,true,25_34,Philippines
+249,false,18_24,Spain
+250,false,25_34,Spain
+251,true,35_44,Colombia
+252,true,35_44,Brazil
+253,true,45_plus,Germany
+254,true,35_44,Peru
+255,true,under_18,Switzerland
+256,false,35_44,Philippines
+257,true,under_18,Spain
+258,true,25_34,Canada
+259,true,35_44,Philippines
+260,false,25_34,Chile
+261,true,18_24,United Kingdom
+262,true,18_24,Finland
+263,false,under_18,Romania
+264,false,25_34,United States
+265,false,18_24,Turkey
+266,true,35_44,Norway
+267,false,18_24,Poland
+268,true,18_24,Peru
+269,true,18_24,Chile
+270,false,18_24,Portugal
+271,true,35_44,France
+272,true,18_24,Turkey
+273,false,35_44,Portugal
+274,false,18_24,Peru
+275,true,25_34,Singapore
+276,true,25_34,Germany
+277,true,18_24,South Africa
+278,true,25_34,Brazil
+279,true,35_44,South Korea
+280,false,18_24,Germany
+281,true,under_18,Colombia
+282,false,35_44,India
+283,true,35_44,United Kingdom
+284,false,18_24,South Africa
+285,false,35_44,Argentina
+286,true,35_44,Italy
+287,false,18_24,Mexico
+288,false,18_24,Mexico
+289,true,25_34,Germany
+290,true,18_24,France
+291,true,18_24,United States
+292,false,25_34,Australia
+293,false,25_34,Greece
+294,true,18_24,Hungary
+295,false,18_24,South Africa
+296,true,under_18,Norway
+297,true,25_34,South Korea
+298,true,18_24,Turkey
+299,true,18_24,Spain
+300,false,25_34,United Kingdom
